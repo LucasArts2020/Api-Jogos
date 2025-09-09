@@ -1,0 +1,117 @@
+/* style.css */
+
+/* Importa uma fonte bonita do Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap");
+
+/* Variáveis de Cor para facilitar a customização */
+:root {
+  --primary-color: #6200ea; /* Roxo principal */
+  --secondary-color: #03dac6; /* Aqua para detalhes */
+  --background-color: #121212; /* Fundo escuro */
+  --card-background: #1e1e1e; /* Fundo dos cards */
+  --text-color: #ffffff; /* Texto branco */
+}
+
+/* Estilos Globais */
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: "Montserrat", sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+h1 {
+  text-align: center;
+  color: var(--primary-color);
+  margin-bottom: 30px;
+  font-size: 2.5em;
+}
+
+/* --- Barra de Busca --- */
+.search-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 500px;
+  padding: 12px 20px;
+  border: 2px solid var(--card-background);
+  border-radius: 8px;
+  background-color: var(--card-background);
+  color: var(--text-color);
+  font-size: 1em;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: var(--primary-color);
+}
+
+.search-button {
+  padding: 12px 25px;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.search-button:hover {
+  background-color: #7b29ec; /* Roxo um pouco mais claro */
+}
+
+/* --- Grid da Lista de Jogos --- */
+.game-list {
+  display: grid;
+  /* Cria colunas responsivas: elas terão no mínimo 280px */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Card Individual do Jogo --- */
+.game-card {
+  background-color: var(--card-background);
+  border-radius: 8px;
+  overflow: hidden; /* Garante que a imagem não passe da borda arredondada */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-5px); /* Efeito de levantar o card */
+}
+
+.game-card-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* Faz a imagem preencher o espaço sem distorcer */
+  display: block;
+}
+
+.game-card-content {
+  padding: 15px;
+}
+
+.game-card-title {
+  font-size: 1.4em;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: var(--secondary-color);
+}
+
+.game-card-info {
+  font-size: 0.9em;
+  color: #aaa;
+}
